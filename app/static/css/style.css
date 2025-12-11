@@ -1,0 +1,508 @@
+/* Pikachu Tamagotchi - 8-bit Retro Style */
+
+:root {
+    --pink-primary: #FF69B4;
+    --pink-dark: #FF1493;
+    --yellow: #FFD700;
+    --blue: #0047AB;
+    --cream: #FFFACD;
+    --dark-bg: #1a1a2e;
+    --white: #FFFFFF;
+    --black: #000000;
+    --green: #00FF00;
+    --red: #FF0000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--pink-primary) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-size: 10px;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    background: var(--white);
+    border: 8px solid var(--black);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Auth Screen */
+.game-title {
+    font-size: 16px;
+    text-align: center;
+    color: var(--pink-dark);
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 0 var(--yellow);
+}
+
+.auth-box {
+    background: var(--cream);
+    border: 4px solid var(--black);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.form-container {
+    display: none;
+}
+
+.form-container.active {
+    display: block;
+}
+
+.form-container h2 {
+    font-size: 12px;
+    color: var(--blue);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 3px solid var(--black);
+    background: var(--white);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+}
+
+.form-container input:focus {
+    outline: none;
+    border-color: var(--pink-primary);
+}
+
+.switch-form {
+    text-align: center;
+    font-size: 7px;
+    margin-top: 15px;
+}
+
+.switch-form a {
+    color: var(--pink-dark);
+    text-decoration: none;
+}
+
+.switch-form a:hover {
+    text-decoration: underline;
+}
+
+/* Buttons */
+.btn {
+    font-family: 'Press Start 2P', cursive;
+    padding: 12px 20px;
+    border: 4px solid var(--black);
+    cursor: pointer;
+    font-size: 9px;
+    text-transform: uppercase;
+    transition: all 0.1s;
+    background: var(--yellow);
+    color: var(--black);
+}
+
+.btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: -2px -2px 0 var(--black);
+}
+
+.btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+.btn-primary {
+    width: 100%;
+    background: var(--pink-primary);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--blue);
+    color: var(--white);
+    margin: 5px;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 7px;
+}
+
+/* Game Header */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 4px solid var(--pink-primary);
+}
+
+.header-left {
+    font-size: 12px;
+    color: var(--pink-dark);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 8px;
+}
+
+/* Pikachu Container */
+.pikachu-container {
+    min-height: 200px;
+    background: var(--cream);
+    border: 4px solid var(--black);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.pikachu-sprite {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.pikachu-sprite.alive .pikachu-body {
+    width: 80px;
+    height: 80px;
+    background: var(--pink-primary);
+    border: 4px solid var(--black);
+    border-radius: 50%;
+    position: relative;
+}
+
+.pikachu-sprite.alive .pikachu-ears {
+    position: absolute;
+    top: -20px;
+    left: 10px;
+}
+
+.pikachu-sprite.alive .pikachu-ears::before,
+.pikachu-sprite.alive .pikachu-ears::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 40px;
+    background: var(--pink-primary);
+    border: 3px solid var(--black);
+    border-radius: 10px 10px 0 0;
+}
+
+.pikachu-sprite.alive .pikachu-ears::after {
+    left: 40px;
+}
+
+.pikachu-sprite.alive .pikachu-face {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pikachu-sprite.alive .pikachu-face::before,
+.pikachu-sprite.alive .pikachu-face::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--black);
+    border-radius: 50%;
+}
+
+.pikachu-sprite.alive .pikachu-face::before {
+    left: -15px;
+}
+
+.pikachu-sprite.alive .pikachu-face::after {
+    left: 7px;
+}
+
+.pikachu-sprite.dead {
+    opacity: 0.3;
+    animation: none;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.pikachu-sprite.singing {
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+.status-text {
+    margin-top: 10px;
+    font-size: 8px;
+    color: var(--pink-dark);
+    text-align: center;
+}
+
+/* Stats */
+.stats-container {
+    margin-bottom: 20px;
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: 30px 80px 1fr 50px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.stat-icon {
+    font-size: 16px;
+}
+
+.stat-label {
+    font-size: 8px;
+    color: var(--black);
+}
+
+.stat-bar {
+    height: 20px;
+    background: var(--cream);
+    border: 3px solid var(--black);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+}
+
+.stat-fill {
+    height: 100%;
+    background: var(--green);
+    transition: width 0.3s ease;
+}
+
+.stat-fill.hunger {
+    background: var(--red);
+}
+
+.stat-value {
+    font-size: 7px;
+    text-align: right;
+}
+
+/* Actions */
+.actions-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 5px;
+    position: relative;
+}
+
+.btn-action .btn-icon {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.btn-action .btn-text {
+    font-size: 6px;
+}
+
+.btn-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cooldown-timer {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 6px;
+    color: var(--red);
+    font-weight: bold;
+}
+
+/* Currency */
+.currency-container {
+    display: flex;
+    justify-content: space-around;
+    background: var(--cream);
+    border: 4px solid var(--black);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.currency-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.currency-icon {
+    font-size: 16px;
+}
+
+.currency-label {
+    font-size: 8px;
+}
+
+.currency-value {
+    font-size: 10px;
+    color: var(--pink-dark);
+    font-weight: bold;
+}
+
+/* Footer Buttons */
+.footer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Notifications */
+#notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.notification {
+    background: var(--yellow);
+    border: 4px solid var(--black);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    font-size: 8px;
+    max-width: 300px;
+    animation: slideIn 0.3s ease;
+}
+
+.notification.success {
+    background: var(--green);
+    color: var(--white);
+}
+
+.notification.error {
+    background: var(--red);
+    color: var(--white);
+}
+
+.notification.info {
+    background: var(--blue);
+    color: var(--white);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--white);
+    border: 8px solid var(--black);
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: var(--red);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    body {
+        font-size: 8px;
+    }
+    
+    .game-title {
+        font-size: 12px;
+    }
+    
+    .actions-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .stat-row {
+        grid-template-columns: 25px 70px 1fr 45px;
+    }
+}
